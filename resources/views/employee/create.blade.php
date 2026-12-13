@@ -41,13 +41,24 @@
                                 <div class="text-danger"><small>{{ $message }}</small></div>
                             @enderror
                         </div>
-                       <div class="col-md-12 mb-3"> 
-    <label for="cv" class="form-label">Curriculum Vitae (CV)</label> 
-    <input class="form-control @error('cv') is-invalid @enderror" type="file" name="cv" id="cv"> 
-    @error('cv') 
-        <div class="text-danger"><small>{{ $message }}</small></div> 
-    @enderror 
-</div> 
+                       <div class="col-md-12 mb-3">
+    <label for="position" class="form-label">Position</label>
+    <select name="position" id="position" class="form-select">
+        @foreach ($positions as $position)
+            <option value="{{ $position->id }}" {{ old('position') == $position->id ? 'selected' : '' }}>{{ $position->code.' - '.$position->name }}</option>
+        @endforeach
+    </select>
+    @error('position')
+        <div class="text-danger"><small>{{ $message }}</small></div>
+    @enderror
+    <div class="col-md-12 mb-3">
+    <label for="cv" class="form-label">Curriculum Vitae (CV)</label>
+    <input type="file" class="form-control @error('cv') is-invalid @enderror" name="cv" id="cv">
+    @error('cv')
+        <div class="text-danger"><small>{{ $message }}</small></div>
+    @enderror
+</div>
+</div>
                     </div>
                     <hr>
                     <div class="row">

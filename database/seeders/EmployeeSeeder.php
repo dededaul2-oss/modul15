@@ -40,8 +40,9 @@ class EmployeeSeeder extends Seeder
         ]);
         \App\Models\Employee::factory()->count(200)->create();
 
-        Employee::factory()
-    ->count(10)
+        // FACTORY
+Employee::factory()
+    ->count(200)
     ->recycle(Position::all())
     ->create();
     }

@@ -18,7 +18,13 @@ Route::middleware('auth')->group(function () {
     Route::get('home', [HomeController::class, 'index'])->name('home');
     Route::get('profile', ProfileController::class)->name('profile');
     Route::resource('employees', EmployeeController::class);
-    Route::get('download-file/{employeeId}', [EmployeeController::class, 'downloadFile'])->name('employees.downloadFile');
+    Route::get('getEmployees', [EmployeeController::class, 'getData'])->name('employees.getData');
+    Route::get('getEmployees', [EmployeeController::class, 'getData'])->name('employees.getData');
+Route::get('getEmployees', [EmployeeController::class, 'getData'])->name('employees.getData');
+ Route::get('exportExcel', [EmployeeController::class, 'exportExcel'])->name('employees.exportExcel');   
+ Route::get('exportPdf', [EmployeeController::class, 'exportPdf'])->name('employees.exportPdf');
+Route::get('download-file/{employeeId}', [EmployeeController::class, 'downloadFile'])->name('employees.downloadFile');
+   
     Route::post('logout', [LoginController::class, 'logout'])->name('logout');
 });Route::get('/local-disk', function() { 
     Storage::disk('local')->put('local-example.txt', 'This is local example content');
